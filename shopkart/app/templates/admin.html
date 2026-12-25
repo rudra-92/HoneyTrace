@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — ShopKart</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </span>
+        <span>ShopKart</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/#products">Products</a>
+        <a class="nav-link" href="/login">Login</a>
+        <a class="nav-link active" href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-section">
+    <div class="container">
+      <div class="admin-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Storefront overview populated with mock telemetry and catalog data.</p>
+        </div>
+        <span class="badge-demo">Mock Admin View &middot; No Real Auth</span>
+      </div>
+
+      <section class="stats-grid" aria-label="Store statistics">
+        <div class="stat-card">
+          <div class="stat-label">Monthly Revenue (Mock)</div>
+          <div class="stat-value">{{ stats.monthly_revenue }}</div>
+          <div class="stat-delta">{{ stats.revenue_delta }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Simulated Orders</div>
+          <div class="stat-value">{{ stats.total_orders }}</div>
+          <div class="stat-delta">{{ stats.orders_delta }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Demo Users</div>
+          <div class="stat-value">{{ stats.active_customers }}</div>
+          <div class="stat-delta">{{ users | length }} total mock profiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Catalog Products</div>
+          <div class="stat-value">{{ stats.total_products }}</div>
+          <div class="stat-delta">{{ stats.low_stock_count }} low-stock items</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Product Inventory</h2>
+          <a class="nav-link" href="/api/products" target="_blank" rel="noopener">View JSON API</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr>
+                <td>#{{ product.id }}</td>
+                <td><strong>{{ product.name }}</strong></td>
+                <td>{{ product.category }}</td>
+                <td>${{ "%.2f"|format(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                  {% if product.stock < 20 %}
+                  <span class="status-pill status-low">Low Stock</span>
+                  {% else %}
+                  <span class="status-pill status-ok">In Stock</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Mock Directory Users</h2>
+          <a class="nav-link" href="/api/users" target="_blank" rel="noopener">View JSON API</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Orders</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+              <tr>
+                <td>#{{ user.id }}</td>
+                <td><strong>{{ user.name }}</strong></td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ user.orders_count }}</td>
+                <td>
+                  {% if user.status == 'active' %}
+                  <span class="status-pill status-ok">Active</span>
+                  {% else %}
+                  <span class="status-pill status-muted">Inactive</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ShopKart &middot; Mock Admin Console</span>
+      <span>Fictional test records only &middot; No sensitive data</span>
+    </div>
+  </footer>
+</body>
+</html>

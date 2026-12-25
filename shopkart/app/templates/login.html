@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ShopKart</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </span>
+        <span>ShopKart</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/#products">Products</a>
+        <a class="nav-link active" href="/login">Login</a>
+        <a class="nav-link" href="/admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-section">
+    <div class="auth-card">
+      <h1>Sign in to ShopKart</h1>
+      <p class="auth-subtitle">Simulated login endpoint for local HoneyTrace testing.</p>
+
+      <div class="notice-banner">
+        <strong>Testing Notice:</strong> Authentication is simulated. Never enter real passwords;
+        submitted passwords are never stored or logged.
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="maya.lin@example.test"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter a test password"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit" id="login-submit-btn">
+          Login
+        </button>
+      </form>
+
+      <div class="status-box" id="login-status" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ShopKart &middot; Mock Storefront for HoneyTrace</span>
+      <span>Simulated authentication only</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

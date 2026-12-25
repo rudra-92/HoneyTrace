@@ -1,0 +1,62 @@
+"""Provider-independent AI investigation engine for HoneyTrace (Phase 3A)."""
+
+from app.ai.base import (
+    AIConfigurationError,
+    AIError,
+    AIInvestigationReport,
+    AIProvider,
+    AIProviderAuthError,
+    AIProviderHTTPError,
+    AIRateLimitError,
+    AIRequest,
+    AIResponseValidationError,
+    AITimeoutError,
+    AIUsageMetadata,
+    AnalyticalInferenceItem,
+    DefensiveRecommendation,
+    EvidenceReference,
+    MitreContextItem,
+    ObservedFactItem,
+    RawAIResult,
+    RiskAssessment,
+    ValidatedAIInvestigation,
+)
+from app.ai.prompt_builder import build_investigation_request, redact_sensitive_ai_text
+from app.ai.registry import (
+    PROVIDER_CATALOG,
+    SUPPORTED_AI_PROVIDERS,
+    get_ai_provider,
+    is_provider_key_configured,
+    list_provider_statuses,
+)
+from app.ai.validator import parse_and_validate_report
+
+__all__ = [
+    "AIConfigurationError",
+    "AIError",
+    "AIInvestigationReport",
+    "AIProvider",
+    "AIProviderAuthError",
+    "AIProviderHTTPError",
+    "AIRateLimitError",
+    "AIRequest",
+    "AIResponseValidationError",
+    "AITimeoutError",
+    "AIUsageMetadata",
+    "AnalyticalInferenceItem",
+    "DefensiveRecommendation",
+    "EvidenceReference",
+    "MitreContextItem",
+    "ObservedFactItem",
+    "RawAIResult",
+    "RiskAssessment",
+    "PROVIDER_CATALOG",
+    "SUPPORTED_AI_PROVIDERS",
+    "ValidatedAIInvestigation",
+    "build_investigation_request",
+    "get_ai_provider",
+    "is_provider_key_configured",
+    "list_provider_statuses",
+    "parse_and_validate_report",
+    "redact_sensitive_ai_text",
+]

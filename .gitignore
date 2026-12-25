@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Vite frontend
+node_modules/
+dist/
+*.local
+
+# Runtime logs, PID files, local state, and backups
+logs/
+backups/
+backend/data/ai_preferences.json
+decoys/*/data/
+*.log
+*.jsonl
+*.dump
+pids.json
+ai_preferences.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
